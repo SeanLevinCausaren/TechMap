@@ -1,0 +1,108 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-display: "Manrope", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --color-paper: #f5f3ec;
+  --color-white: #fffdf7;
+  --color-ink: #202820;
+  --color-muted: #4f5b50;
+  --color-line: #d4dbcd;
+  --color-indigo-map: #2b6146;
+  --color-night: #1b3127;
+  --color-graphite: #294437;
+  --color-flare: #bcd5a7;
+  --color-warm: #e6eddc;
+  --color-on-night: #f6f4e9;
+  --color-input-line: #879785;
+  --color-cool: #e5edea;
+  --color-cool-ink: #355952;
+  --animate-arrive: arrive .24s ease-out both;
+}
+
+@theme inline { --color-surface: var(--color-white); }
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@keyframes arrive { from { opacity: .65; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes atlas-drift { from { transform: translateY(0); } 50% { transform: translateY(-5px); } to { transform: translateY(0); } }
+@keyframes atlas-flow { to { stroke-dashoffset: -28; } }
+@keyframes atlas-reveal-in { from { transform: translateY(6px); } to { transform: translateY(0); } }
+
+@utility atlas-reveal {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: atlas-reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+@layer base {
+  :root { color-scheme: light; }
+  :root[data-theme=dark] {
+    color-scheme: dark;
+    --color-paper: #18211c; --color-white: #222d25;
+    --color-ink: #edf0e7; --color-muted: #bbc9bb; --color-line: #435448;
+    --color-indigo-map: #b5d6a7; --color-warm: #304536;
+    --color-night: #111e18; --color-graphite: #21372b; --color-flare: #c3d9ad;
+    --color-input-line: #718673; --color-cool: #2a4140; --color-cool-ink: #b9d9d1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme=light]):not([data-theme=dark]) {
+      color-scheme: dark;
+      --color-paper: #18211c; --color-white: #222d25;
+      --color-ink: #edf0e7; --color-muted: #bbc9bb; --color-line: #435448;
+      --color-indigo-map: #b5d6a7; --color-warm: #304536;
+      --color-night: #111e18; --color-graphite: #21372b; --color-flare: #c3d9ad;
+      --color-input-line: #718673; --color-cool: #2a4140; --color-cool-ink: #b9d9d1;
+    }
+  }
+  body { -webkit-font-smoothing: antialiased; }
+  :where(a, button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid var(--color-indigo-map);
+    outline-offset: 3px;
+  }
+  .bg-night :where(a, button, input, select, textarea, summary):focus-visible,
+  .bg-night:where(a, button):focus-visible { outline-color: var(--color-flare); }
+  button, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  @media (prefers-reduced-motion: no-preference) {
+    body, header, article, .bg-white, .bg-paper { transition: background-color .18s ease, border-color .18s ease, color .18s ease; }
+    details[open] > :not(summary) { animation: arrive .2s ease-out both; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+}
+
+/* Legacy atlas/roadmap contrast colors resolve to the same theme surfaces. */
+.text-white { color: var(--color-on-night); }
+:is([class~="text-[#c3cddd]"],[class~="text-[#c0cad9]"],[class~="text-[#c9d3e1]"],[class~="text-[#d4dcea]"]) { color: #d0dfd0; }
+:is([class~="bg-[#e9e5fb]"],[class~="bg-[#ece8ff]"],[class~="hover:bg-[#ece8ff]"]:hover,[class~="hover:bg-[#ede9e1]"]:hover) { background-color: var(--color-warm); }
+[class~="hover:bg-[#ffd1b1]"]:hover { background-color: #d6e6bf; }
+
+.figma-custom-code-fragment {
+  display: contents;
+}
+
+.figma-bypass-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 2147483647;
+  transform: translateY(-150%);
+  border-radius: 6px;
+  background: #111827;
+  color: #fff;
+  padding: 8px 12px;
+  font: 600 14px/1.2 system-ui, sans-serif;
+  text-decoration: none;
+}
+
+.figma-bypass-link:focus {
+  transform: translateY(0);
+}
